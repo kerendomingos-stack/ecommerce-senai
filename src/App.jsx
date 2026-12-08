@@ -7,7 +7,7 @@ import Home from "./pages/Home";
 import FeedPage from "./pages/FeedPage";
 import CreateFeed from "./pages/CreateFeed";
 import EditFeed from "./pages/EditFeed";
-import "./styles/loja.css";
+import "./App.css";
 
 function App() {
   return (
