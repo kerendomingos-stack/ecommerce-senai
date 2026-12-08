@@ -219,7 +219,7 @@ const PRODUTOS_INICIAIS = [
     nome: "Camisa Flamengo II Adidas",
     descricao: "Temporada 25/26.",
     preco: 359.00,
-    imagem: "/img/camisa-flamengo2.png",
+    imagem: "/src/img/camisa-flamengo2.png",
     tamanhos: ["P", "M", "G"],
     categoria: "camisa"
   },
@@ -228,7 +228,7 @@ const PRODUTOS_INICIAIS = [
     nome: "Camisa Brasil Jordan",
     descricao: "Modelo azul.",
     preco: 449.00,
-    imagem: "/img/camisa-brasil-jordan.jpg",
+    imagem: "/src/img/camisa-brasil-jordan.png",
     tamanhos: ["P", "M", "G"],
     categoria: "camisa"
   },
@@ -237,7 +237,7 @@ const PRODUTOS_INICIAIS = [
     nome: "Camisa São Paulo III",
     descricao: "Modelo jogador.",
     preco: 590.00,
-    imagem: "/img/camisa-sp3.png",
+    imagem: "/src/img/camisa-sp3.png",
     tamanhos: ["P", "M", "G"],
     categoria: "camisa"
   },
@@ -246,7 +246,7 @@ const PRODUTOS_INICIAIS = [
     nome: "Camisa São Paulo I",
     descricao: "Modelo oficial.",
     preco: 569.00,
-    imagem: "/img/camisa-sp1.png",
+    imagem: "/src/img/camisa-sp1.png",
     tamanhos: ["P", "M", "G"],
     categoria: "camisa"
   },
@@ -255,7 +255,7 @@ const PRODUTOS_INICIAIS = [
     nome: "Luva Nike",
     descricao: "Luva para goleiro.",
     preco: 195.00,
-    imagem: "/img/luvas-nike.png",
+    imagem: "/src/img/luvas-nike.png",
     tamanhos: ["6", "7", "8", "9"],
     categoria: "acessorios"
   },
@@ -264,7 +264,7 @@ const PRODUTOS_INICIAIS = [
     nome: "Chuteira Umbro Kintsugi",
     descricao: "Modelo profissional.",
     preco: 1049.90,
-    imagem: "/img/chuteira-kintsugi.png",
+    imagem: "/src/img/chuteira-kintsugi.png",
     tamanhos: ["35", "36", "37", "38", "39", "40"],
     categoria: "chuteira"
   }
