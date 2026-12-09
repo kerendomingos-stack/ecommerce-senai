@@ -281,7 +281,7 @@ const conectarDB = async () => {
       }
       if (!database.objectStoreNames.contains("carrinho")) {
         database.createObjectStore("carrinho", {
-          keyPatch: "chaveItem",
+          keyPath: "chaveItem",
           autoIncrement: true
         });
     }
