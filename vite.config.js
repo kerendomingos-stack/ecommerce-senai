@@ -17,27 +17,21 @@ export default defineConfig({
         name: 'Sport Center',
         short_name: 'Sport Center',
         description: 'Loja virtual Sport Center',
-        theme_color: '#863bff',
-        background_color: '#ffffff',
+        theme_color: '#0f172a',
+        background_color: '#0f172a',
         display: 'standalone',
         start_url: '/',
         scope: '/',
         icons: [
           {
-            src: '/pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png',
+            "src": "/img/android-chrome-192x192.png",
+             "sizes": "192x192",
+            "type": "image/png"
           },
           {
-            src: '/pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-          },
-          {
-            src: '/pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable',
+            "src": "/img/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
           },
         ],
       },
