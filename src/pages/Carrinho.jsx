@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -12,6 +11,7 @@ import { criarPagamento } from "../database/pagamentos";
 function Carrinho() {
   const [itens, setItens] = useState([]);
   const [tipoPagamento, setTipoPagamento] = useState("pix");
+  const [erro, setErro] = useState("");
   const navigate = useNavigate();
 
   const carregarItens = async () => {
@@ -20,12 +20,17 @@ function Carrinho() {
   };
 
   useEffect(() => {
-    const carregar = async () => {
-      await carregarItens();
+    const iniciar = async () => {
+      try {
+        await carregarItens();
+      } catch (err) {
+        setErro(err.message || "Erro ao carregar os itens do carrinho.");
+      }
     };
-    carregar();
+    iniciar();
   }, []);
 
+  // Soma o subtotal de cada item (preço unitário * quantidade)
   const valorTotalNumero = itens.reduce(
     (acc, item) => acc + Number(item.preco) * Number(item.quantidade),
     0
@@ -37,36 +42,57 @@ function Carrinho() {
   });
 
   const handleAlterarQtd = async (chaveItem, delta) => {
-    await atualizarQuantidadeItem(chaveItem, delta);
-    await carregarItens();
+    setErro("");
+    try {
+      await atualizarQuantidadeItem(chaveItem, delta);
+      await carregarItens();
+    } catch (err) {
+      setErro(err.message || "Erro ao atualizar quantidade do item.");
+    }
   };
 
   const handleRemover = async (chaveItem) => {
-    await removerItemCarrinho(chaveItem);
-    await carregarItens();
+    setErro("");
+    try {
+      await removerItemCarrinho(chaveItem);
+      await carregarItens();
+    } catch (err) {
+      setErro(err.message || "Erro ao remover item do carrinho.");
+    }
   };
 
   const handleEsvaziar = async () => {
-    await limparCarrinho();
-    await carregarItens();
+    setErro("");
+    try {
+      await limparCarrinho();
+      await carregarItens();
+    } catch (err) {
+      setErro(err.message || "Erro ao esvaziar o carrinho.");
+    }
   };
 
+  // Executa a estratégia de pagamento selecionada e limpa o carrinho se aprovado
   const handleFinalizar = async () => {
+    setErro("");
     if (itens.length === 0) {
       alert("Seu carrinho está vazio! Vá às compras primeiro.");
       return;
     }
 
-    const pagamento = criarPagamento(tipoPagamento);
-    const sucesso = pagamento.processar(valorTotalFormatado);
+    try {
+      const pagamento = criarPagamento(tipoPagamento);
+      const sucesso = pagamento.processar(valorTotalFormatado);
 
-    if (sucesso) {
-      await limparCarrinho();
-      await carregarItens();
-      alert("🏆 Compra finalizada com sucesso! Obrigado, Torcedor!");
-      navigate("/vitrine");
-    } else {
-      alert("❌ Pagamento cancelado pelo usuário.");
+      if (sucesso) {
+        await limparCarrinho();
+        await carregarItens();
+        alert("🏆 Compra finalizada com sucesso! Obrigado, Torcedor!");
+        navigate("/vitrine");
+      } else {
+        alert("❌ Pagamento cancelado pelo usuário.");
+      }
+    } catch (err) {
+      setErro(err.message || "Erro ao processar o pagamento.");
     }
   };
 
@@ -90,6 +116,12 @@ function Carrinho() {
 
       <main className="main-vitrine" style={{ maxWidth: "850px" }}>
         <h2 style={{ marginBottom: "20px", color: "#0f172a" }}>Meu Carrinho 🛒</h2>
+
+        {erro && (
+          <p role="alert" style={{ color: "#b91c1c", marginBottom: "12px" }}>
+            {erro}
+          </p>
+        )}
 
         <ul id="lista-carrinho">
           {itens.map((item) => (

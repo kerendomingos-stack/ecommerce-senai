@@ -7,59 +7,55 @@ function Login() {
   const [erro, setErro] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleEntrar = (e) => {
     e.preventDefault();
-    const emailLimpo = email.trim();
-    const senhaLimpa = senha.trim();
+    setErro("");
 
-    if (emailLimpo === "admin@sport.com" && senhaLimpa === "admin123") {
-      localStorage.setItem("usuario_logado", "Diretoria");
-      setErro("");
-      navigate("/admin");
+    if (senha.trim().length < 4) {
+      setErro("A senha deve ter no mínimo 4 caracteres.");
       return;
     }
 
-    if (emailLimpo !== "" && senhaLimpa.length >= 4) {
-      const nomeUsuario = emailLimpo.split("@")[0];
-      const nomeFormatado = nomeUsuario.charAt(0).toUpperCase() + nomeUsuario.slice(1);
-      localStorage.setItem("usuario_logado", nomeFormatado);
-      setErro("");
-      navigate("/vitrine");
-      return;
-    }
-
-    setErro("Credenciais inválidas! A senha deve ter no mínimo 4 caracteres.");
+    localStorage.setItem("usuario_logado", email.trim());
+    navigate("/vitrine");
   };
 
-  const handleAcessoAdmin = (e) => {
+  const handleAcessoDiretoria = (e) => {
     e.preventDefault();
-    const senhaDigitada = prompt(
-      "Área Restrita da Diretoria!\nPor favor, digite a senha master:"
+    const senhaDiretoria = window.prompt(
+      "Área restrita da Diretoria. Digite a senha de acesso:"
     );
 
-    if (senhaDigitada === "admin123") {
+    if (senhaDiretoria === null) return;
+
+    if (senhaDiretoria === "admin123") {
       localStorage.setItem("usuario_logado", "Diretoria");
       navigate("/admin");
-    } else if (senhaDigitada !== null) {
-      alert("🚨 Acesso Negado! Senha incorreta.");
+      return;
     }
+
+    setErro("Acesso negado. Senha da Diretoria incorreta.");
   };
 
   return (
     <main className="main-login">
-      <section className="container-login">
-        <h1>
-          <span className="login-titulo-principal">Convoque-se</span> para o Jogo
-        </h1>
+      <section className="card-login">
+        <h1>⚽ Sport Center</h1>
         <p>Acesse sua conta para ver as melhores ofertas.</p>
 
-        <form onSubmit={handleSubmit}>
+        {erro && (
+          <p role="alert" style={{ color: "#b91c1c", marginBottom: "12px" }}>
+            {erro}
+          </p>
+        )}
+
+        <form onSubmit={handleEntrar}>
           <div className="grupo-input">
-            <label htmlFor="input-email">E-mail do Torcedor:</label>
+            <label htmlFor="email-login">E-mail</label>
             <input
-              id="input-email"
+              id="email-login"
               type="email"
-              placeholder="camisa10@futebol.com"
+              placeholder="Digite seu e-mail"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -67,29 +63,27 @@ function Login() {
           </div>
 
           <div className="grupo-input">
-            <label htmlFor="input-senha">Senha:</label>
+            <label htmlFor="senha-login">Senha</label>
             <input
-              id="input-senha"
+              id="senha-login"
               type="password"
-              placeholder="••••••••"
+              placeholder="Digite sua senha"
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
               required
             />
           </div>
 
-          {erro && <div className="mensagem-erro">{erro}</div>}
-
           <button type="submit" className="btn-primario">
-            Entrar em Campo
+            Entrar
           </button>
         </form>
 
-        <div style={{ marginTop: "1.5rem" }}>
-          <a href="#admin" onClick={handleAcessoAdmin}>
-            🔒 Acesso da Diretoria (Admin)
+        <p className="login-diretoria">
+          <a href="#diretoria" onClick={handleAcessoDiretoria}>
+            🔒 Acesso à Diretoria
           </a>
-        </div>
+        </p>
       </section>
     </main>
   );

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { listarProdutos, salvarProduto, excluirProduto } from "../database/db";
 
+//Painel administrativo protegido para perfil 'Diretoria' gerenciar o estoque de produtos.
+
 function Admin() {
   const [produtos, setProdutos] = useState([]);
   const [nome, setNome] = useState("");
@@ -10,50 +12,85 @@ function Admin() {
   const [tamanhosTexto, setTamanhosTexto] = useState("P,M,G");
   const [imagem, setImagem] = useState("/img/camisa-brasil.png");
   const [categoria, setCategoria] = useState("camisa");
+  const [erro, setErro] = useState("");
   const navigate = useNavigate();
 
-  useEffect(() => {
+const carregarProdutos = async () => {
+    const lista = await listarProdutos();
+    setProdutos(lista);
+  };
+
+useEffect(() => {
+    // Bloqueia acesso de usuários sem permissão de Diretoria
     if (localStorage.getItem("usuario_logado") !== "Diretoria") {
       alert("⚠️ Acesso não autorizado! Você precisa fazer o login da Diretoria primeiro.");
       navigate("/");
       return;
     }
 
-    const carregar = async () => {
-      const lista = await listarProdutos();
-      setProdutos(lista);
+    const iniciar = async () => {
+      try {
+        await carregarProdutos();
+      } catch (err) {
+        setErro(err.message || "Erro ao carregar produtos do estoque.");
+      }
     };
-    carregar();
+    iniciar();
   }, [navigate]);
 
+  // Valida os dados do formulário e persiste o novo produto no banco
   const handleCadastrar = async (e) => {
     e.preventDefault();
-    const novoProduto = {
-      nome: nome.trim(),
-      descricao: descricao.trim(),
-      preco: Number(preco),
-      imagem: imagem.trim(),
-      tamanhos: tamanhosTexto
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
-      categoria
-    };
+    setErro("");
 
-    await salvarProduto(novoProduto);
-    const atualizados = await listarProdutos();
-    setProdutos(atualizados);
+    const precoNum = Number(preco);
+    const tamanhos = tamanhosTexto
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
 
-    setNome("");
-    setDescricao("");
-    setPreco("");
-    setTamanhosTexto("P,M,G");
+    if (!nome.trim() || !descricao.trim()) {
+      setErro("Preencha o nome e a descrição do produto.");
+      return;
+    }
+    if (Number.isNaN(precoNum) || precoNum <= 0) {
+      setErro("Informe um preço válido maior que zero.");
+      return;
+    }
+    if (tamanhos.length === 0) {
+      setErro("Informe ao menos um tamanho.");
+      return;
+    }
+
+    try {
+      await salvarProduto({
+        nome: nome.trim(),
+        descricao: descricao.trim(),
+        preco: precoNum,
+        imagem: imagem.trim(),
+        tamanhos,
+        categoria
+      });
+
+      await carregarProdutos();
+      setNome("");
+      setDescricao("");
+      setPreco("");
+      setTamanhosTexto("P,M,G");
+    } catch (err) {
+      setErro(err.message || "Não foi possível cadastrar o produto.");
+    }
   };
 
+  // Exclui o produto selecionado e atualiza a listagem na tela
   const handleExcluir = async (id) => {
-    await excluirProduto(id);
-    const atualizados = await listarProdutos();
-    setProdutos(atualizados);
+    setErro("");
+    try {
+      await excluirProduto(id);
+      await carregarProdutos();
+    } catch (err) {
+      setErro(err.message || "Não foi possível excluir o produto.");
+    }
   };
 
   const handleSair = () => {
@@ -76,6 +113,12 @@ function Admin() {
       </header>
 
       <main className="main-admin">
+        {erro && (
+          <p role="alert" style={{ color: "#b91c1c", marginBottom: "12px" }}>
+            {erro}
+          </p>
+        )}
+
         <section className="container-cadastro-produto">
           <h2>Nova Contratação (Cadastrar Produto)</h2>
 
@@ -108,6 +151,7 @@ function Admin() {
                 id="admin-preco"
                 type="number"
                 step="0.01"
+                min="0.01"
                 value={preco}
                 onChange={(e) => setPreco(e.target.value)}
                 required

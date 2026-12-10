@@ -475,6 +475,37 @@ body {
   color: #0f624e;
 }
 
+.login-diretoria {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.login-diretoria a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid #168c82;
+  border-radius: 8px;
+  background: #e8f7f2;
+  color: #12695f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.login-diretoria a:hover {
+  background: #168c82;
+  border-color: #168c82;
+  color: #ffffff;
+}
+
+.login-diretoria a:focus-visible {
+  outline: 3px solid rgba(22, 140, 130, 0.35);
+  outline-offset: 3px;
+}
+
 .btn-primario {
   width: 100%;
   padding: 14px 12px;

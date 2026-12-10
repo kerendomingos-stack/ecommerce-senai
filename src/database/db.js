@@ -267,14 +267,29 @@ const PRODUTOS_INICIAIS = [
     imagem: "/src/img/chuteira-kintsugi.png",
     tamanhos: ["35", "36", "37", "38", "39", "40"],
     categoria: "chuteira"
+  },
+    {
+    id: 20,
+    nome: "Camiseta Brasil Nike Crest Masculina",
+    descricao: "Leve o orgulho pelo Brasil para o seu dia a dia. ",
+    preco: 69.99,
+    imagem: "/src/img/Camiseta Brasil Nike Crest Masculina.avif",
+    tamanhos: ["P", "M", "G"],
+    categoria: "camisa"
   }
 ];
 
 const conectarDB = async () => {
-  const db = await openDB("sport-center-db", 1, {
+  const db = await openDB("sport-center-db", 2, {
     upgrade(database) {
       if (!database.objectStoreNames.contains ("produtos")) {
         database.createObjectStore("produtos", {
+          keyPath: "id",
+          autoIncrement: true
+        });
+      }
+      if (!database.objectStoreNames.contains("feeds")) {
+        database.createObjectStore("feeds", {
           keyPath: "id",
           autoIncrement: true
         });
